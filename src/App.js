@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Suspense } from "react";
 import { initGA, trackEvent } from "./analytics";
 
-import Loader from "./Components/Loader/Loader";
+// import Loader from "./Components/Loader/Loader";
 import Navbar from "./Components/Navbar/Navbar";
 import Intro from "./Components/Intro/Intro";
 import Stack from "./Components/Stacks/Stack";
@@ -18,7 +18,7 @@ import AIAssistChat from "./Components/AIAssistChat/AIAssistChat";
 
 const App = () => {
 	const [isDark, setIsDark] = useState(true);
-	const [loading, setLoading] = useState(false);
+	// const [loading, setLoading] = useState(false);
 	const changeTheme = () => {
 		const next = !isDark;
 		setIsDark(next);
@@ -27,37 +27,37 @@ const App = () => {
 	};
 	useEffect(() => {
 		initGA();
-		setLoading(true);
-		setTimeout(() => {
-			setLoading(false);
-		}, 1200);
+		// setLoading(true);
+		// setTimeout(() => {
+		// 	setLoading(false);
+		// }, 1200);
 		const stored = localStorage.getItem("isDark");
 		if (stored !== null) {
 			setIsDark(stored === "true");
 		}
 	}, []);
 	return (
-		<Suspense fallback={<Loader />}>
-			{loading ? (
-				<Loader />
-			) : (
-				<StyleProvider value={{ isDark: isDark, changeTheme: changeTheme }}>
-					<div className={isDark ? "dark-mode App" : "App"}>
-						<Navbar />
-						<Intro />
-						<Stack />
-						<Experience />
-						<Certifications />
-						<Projects />
-						<Education />
-						<Gallery />
-						<Footer />
-					</div>
-					<AIAssistChat />
-					<MoveToTop />
-				</StyleProvider>
-			)}
-		</Suspense>
+		// <Suspense fallback={<Loader />}>
+		// 	{loading ? (
+		// 		<Loader />
+		// 	) : (
+		<StyleProvider value={{ isDark: isDark, changeTheme: changeTheme }}>
+			<div className={isDark ? "dark-mode App" : "App"}>
+				<Navbar />
+				<Intro />
+				<Stack />
+				<Experience />
+				<Certifications />
+				<Projects />
+				<Education />
+				<Gallery />
+				<Footer />
+			</div>
+			<AIAssistChat />
+			<MoveToTop />
+		</StyleProvider>
+		// 	)}
+		// </Suspense>
 	);
 };
 
